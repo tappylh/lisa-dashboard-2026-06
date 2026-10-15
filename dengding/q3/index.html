@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登顶视频号第二季度爆款数据看板</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: #fffaf2;
+      --panel-strong: #fff7ea;
+      --ink: #211f1b;
+      --muted: #7e766b;
+      --line: #e2d8c9;
+      --accent: #9b5f4d;
+      --accent-2: #315c57;
+      --gold: #c89642;
+      --red: #b64d3b;
+      --shadow: 0 22px 55px rgba(84, 68, 48, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.78), transparent 32rem),
+        linear-gradient(135deg, #f8f2e9 0%, #eee3d5 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .shell {
+      width: min(1440px, calc(100% - 52px));
+      margin: 0 auto;
+      padding: 58px 0 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 7vw, 104px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .copy {
+      max-width: 920px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.62;
+      font-weight: 700;
+    }
+
+    .period-card,
+    .kpi-card,
+    .panel,
+    .month-card {
+      background: rgba(255, 250, 242, 0.90);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .period-card {
+      padding: 28px;
+    }
+
+    .period-card span {
+      display: block;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+
+    .period-card strong {
+      display: block;
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .period-card em {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-style: normal;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      min-height: 270px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 26px 24px auto;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 22px solid rgba(155, 95, 77, 0.08);
+      pointer-events: none;
+    }
+
+    .kpi-card .label {
+      color: var(--muted);
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    .kpi-card .value {
+      margin-top: 18px;
+      font-size: clamp(64px, 7vw, 108px);
+      line-height: 0.9;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .kpi-card .unit {
+      margin-left: 8px;
+      font-size: 28px;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .kpi-card .hint {
+      max-width: 430px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .accent-gold { color: var(--gold); }
+    .accent-red { color: var(--red); }
+    .accent-green { color: var(--accent-2); }
+
+    .note {
+      margin: 0 0 28px;
+      padding: 18px 22px;
+      color: var(--muted);
+      background: rgba(255, 247, 234, 0.82);
+      border: 1px dashed #d8c6ad;
+      border-radius: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .panel {
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 36px;
+      line-height: 1.15;
+    }
+
+    .month-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .month-card {
+      padding: 20px;
+      box-shadow: none;
+    }
+
+    .month-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 80px;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .month-name {
+      color: var(--accent);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .bar {
+      height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #ede1d0;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .month-count {
+      text-align: right;
+      font-size: 24px;
+      font-weight: 950;
+    }
+
+    .metric-line {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .metric-line strong {
+      display: block;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    .share-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .share-item {
+      display: grid;
+      grid-template-columns: 92px 1fr 86px;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .share-item b {
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    .table-panel {
+      margin-top: 22px;
+    }
+
+    .table-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .table-head h2 {
+      margin: 0;
+      font-size: 38px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #efe3d2;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 15px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    td {
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    td.num {
+      font-size: 20px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .rank {
+      width: 52px;
+      color: var(--accent);
+      font-weight: 950;
+    }
+
+    .month-col { width: 70px; }
+    .views-col { width: 120px; }
+    .eng-col { width: 110px; }
+
+    .scroll-table {
+      max-height: 580px;
+      overflow: auto;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 1040px) {
+      .hero,
+      .section-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .period-card {
+        max-width: 420px;
+      }
+      .kpi-card {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 28px, 1440px);
+        padding-top: 34px;
+      }
+      h1 { font-size: 48px; }
+      .copy { font-size: 18px; }
+      .metric-line,
+      .share-item,
+      .month-row {
+        grid-template-columns: 1fr;
+      }
+      table { min-width: 760px; }
+      .scroll-table { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DENGDING WECHAT CHANNELS · Q3 BOOM REVIEW</p>
+        <h1>登顶视频号三季度爆款数据看板</h1>
+        <p class="copy">聚焦 2026 年 7、8、9 月发布作品，展示季度发布规模、10 万以上大爆款，以及 1.5 万到 10 万的小爆款。</p>
+      </div>
+      <aside class="period-card">
+        <span>数据区间</span>
+        <strong>Q3</strong>
+        <em>2026-07-01 至 2026-09-30</em>
+      </aside>
+    </section>
+
+    <section class="kpi-grid" aria-label="三个关键数据">
+      <article class="kpi-card">
+        <div class="label">季度发布视频数量</div>
+        <div class="value">150<span class="unit">条</span></div>
+        <div class="hint">短视频 + 长视频合计发布数。当前视频号导出没有“视频总时长”字段，所以暂不能真实拆分短视频 / 超过 1 分钟长视频。</div>
+      </article>
+      <article class="kpi-card">
+        <div class="label">浏览量大于 10 万的大爆款</div>
+        <div class="value accent-red">2<span class="unit">条</span></div>
+        <div class="hint">大爆款合计贡献 508,131 播放，占季度发布作品播放量的 35.4%。</div>
+      </article>
+      <article class="kpi-card">
+        <div class="label">1.5 万到 10 万的小爆款</div>
+        <div class="value accent-green">16<span class="unit">条</span></div>
+        <div class="hint">小爆款合计贡献 586,691 播放，占季度发布作品播放量的 40.9%。</div>
+      </article>
+    </section>
+
+    <p class="note">口径说明：本页只使用用户提供的视频号官方“动态数据明细”CSV。爆款阈值按单条视频播放量计算：大爆款为播放量 &gt; 100,000；小爆款为 15,000 &lt; 播放量 &lt; 100,000。视频号导出字段包含“平均播放时长”，但不等同于视频总时长，因此不用于判定长视频。</p>
+
+    <section class="section-grid">
+      <article class="panel">
+        <p class="eyebrow">PUBLISH VOLUME</p>
+        <h2>季度发布分布</h2>
+        <div class="month-grid" id="monthGrid"></div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">TRAFFIC MIX</p>
+        <h2>播放贡献结构</h2>
+        <div class="share-stack" id="shareStack"></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-head">
+        <div>
+          <p class="eyebrow">SUPER HITS</p>
+          <h2>浏览量大于 10 万的大爆款</h2>
+        </div>
+        <span class="pill">2 条 · 按播放量排序</span>
+      </div>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th class="rank">#</th>
+              <th class="month-col">月份</th>
+              <th>视频标题</th>
+              <th class="views-col">播放量</th>
+              <th class="eng-col">点赞</th>
+              <th class="eng-col">评论</th>
+              <th class="eng-col">分享</th>
+            </tr>
+          </thead>
+          <tbody id="bigRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-head">
+        <div>
+          <p class="eyebrow">SEED HITS</p>
+          <h2>浏览量 1.5 万到 10 万的小爆款</h2>
+        </div>
+        <span class="pill">16 条 · 按播放量排序</span>
+      </div>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th class="rank">#</th>
+              <th class="month-col">月份</th>
+              <th>视频标题</th>
+              <th class="views-col">播放量</th>
+              <th class="eng-col">点赞</th>
+              <th class="eng-col">评论</th>
+              <th class="eng-col">分享</th>
+            </tr>
+          </thead>
+          <tbody id="smallRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const data = {"monthData": [{"month": "七月", "count": 38, "views": 602225, "big": 1, "small": 5}, {"month": "八月", "count": 63, "views": 457586, "big": 1, "small": 5}, {"month": "九月", "count": 49, "views": 373634, "big": 0, "small": 6}], "bigHits": [["七月", "2026-07-21", "上海国际学校的学费出炉了，少爷们可以来上学了", 372434, 7933, 1018, 2417], ["八月", "2026-08-08", "少爷 小姐们可以来上学了！", 135697, 2536, 300, 796]], "smallHits": [["九月", "2026-09-02", "上海中学的孩子不努力会怎么样？", 75513, 412, 182, 2458], ["九月", "2026-09-26", "上海市中心住的都是什么人？", 68040, 283, 189, 1208], ["八月", "2026-08-02", "这里是上海惠灵顿国际学校，放假多，一天仅需2k！", 67706, 298, 61, 385], ["九月", "2026-09-05", "欢迎各位少爷小姐回来上学啦！", 48135, 541, 152, 231], ["八月", "2026-08-08", "上海惠灵顿国际学校的校服这么贵？", 47366, 338, 115, 480], ["七月", "2026-07-11", "当上海国际生交学费bilike：", 44407, 309, 78, 280], ["九月", "2026-09-04", "看看你抽到哪一所国际学校了？", 35808, 696, 79, 245], ["九月", "2026-09-06", "惠灵顿的校服比LV还贵吗？", 28683, 207, 23, 333], ["七月", "2026-07-05", "这里是上海惠灵顿国际幼儿园，一年仅需30W！", 28179, 80, 19, 100], ["七月", "2026-07-30", "上中国际学术好还是外籍学校？", 26121, 86, 98, 336], ["七月", "2026-07-02", "这里就是上海惠灵顿国际学校，一年仅需40W！", 20769, 80, 21, 83], ["九月", "2026-09-29", "上海人的起点是很多外地人奋斗的终点！", 20198, 68, 74, 233], ["八月", "2026-08-11", "上海外籍学校称霸？TOP10占了6个！！", 19995, 53, 5, 138], ["八月", "2026-08-09", "国际生的包包里都有些啥？", 19936, 240, 40, 83], ["七月", "2026-07-04", "哈哈哈哈，快来和学费打个招呼！！！", 18199, 98, 11, 63], ["八月", "2026-08-16", "上海国际学校才是真正的误闯天家！！", 17636, 61, 14, 75]], "totalViews": 1433445, "bigViews": 508131, "smallViews": 586691};
+    const fmt = new Intl.NumberFormat("zh-CN");
+    const safe = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+    function renderMonthGrid() {
+      const max = Math.max(...data.monthData.map((item) => item.count));
+      document.getElementById("monthGrid").innerHTML = data.monthData.map((item) => `
+        <div class="month-card">
+          <div class="month-row"><div class="month-name">${item.month}</div><div class="bar"><span style="width:${Math.round(item.count / max * 100)}%"></span></div><div class="month-count">${item.count} 条</div></div>
+          <div class="metric-line"><span><strong>${fmt.format(item.views)}</strong>发布作品播放</span><span><strong>${item.big}</strong>大爆款</span><span><strong>${item.small}</strong>小爆款</span></div>
+        </div>`).join("");
+    }
+    function renderShareStack() {
+      const rows = [["大爆款播放", data.bigViews, "accent-red"], ["小爆款播放", data.smallViews, "accent-green"], ["其他播放", data.totalViews - data.bigViews - data.smallViews, "accent-gold"]];
+      document.getElementById("shareStack").innerHTML = rows.map(([label, value, cls]) => `<div class="share-item"><b>${label}</b><div class="bar"><span class="${cls}" style="width:${Math.round(value / data.totalViews * 100)}%; background: currentColor;"></span></div><span>${fmt.format(value)}</span></div>`).join("");
+    }
+    function renderRows(id, rows) {
+      document.getElementById(id).innerHTML = rows.map((row, index) => `<tr><td class="rank">${index + 1}</td><td>${row[0]}</td><td>${safe(row[2])}</td><td class="num">${fmt.format(row[3])}</td><td class="num">${fmt.format(row[4])}</td><td class="num">${fmt.format(row[5])}</td><td class="num">${fmt.format(row[6])}</td></tr>`).join("");
+    }
+    renderMonthGrid(); renderShareStack(); renderRows("bigRows", data.bigHits); renderRows("smallRows", data.smallHits);
+  </script>
+</body>
+</html>
